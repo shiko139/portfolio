@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shady Ehab | AI Engineer</title>
+<style>
+:root{--bg:#04060d;--c:#00e5ff;--m:#8a5cff;--g:#29ffa0;--t:#e8f0ff;--d:#7d8aa6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+#net{position:fixed;inset:0;z-index:0}
+.scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#04060d 100%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;backdrop-filter:blur(10px);background:linear-gradient(#04060dcc,transparent)}
+nav b{font-family:ui-monospace,Menlo,monospace;color:var(--c);letter-spacing:2px}
+nav a{color:var(--d);text-decoration:none;margin-left:24px;font-size:14px;transition:.2s}nav a:hover{color:var(--c);text-shadow:0 0 12px var(--c)}
+section{position:relative;z-index:2;min-height:100vh;padding:120px 6vw 80px;display:flex;flex-direction:column;justify-content:center}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.term{color:var(--g);font-size:15px;margin-bottom:18px;min-height:22px}
+.term:after{content:"▍";animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+h1{font-size:clamp(44px,8.5vw,128px);line-height:.95;font-weight:900;letter-spacing:-3px}
+h1 span{display:block;background:linear-gradient(90deg,var(--c),var(--m),var(--c));background-size:200%;-webkit-background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.glitch{position:relative;display:inline-block}
+.glitch:hover{animation:gl .3s steps(2) 2}@keyframes gl{25%{transform:translate(3px,-2px);text-shadow:-3px 0 #f0f,3px 0 var(--c)}75%{transform:translate(-3px,2px)}}
+.sub{max-width:640px;color:var(--d);font-size:19px;line-height:1.6;margin:28px 0}
+.btns a{display:inline-block;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-right:12px;transition:.25s}
+.p{background:var(--c);color:#00121a;box-shadow:0 0 30px #00e5ff66}.p:hover{transform:translateY(-3px);box-shadow:0 0 50px var(--c)}
+.o{border:1px solid #ffffff33;color:var(--t)}.o:hover{border-color:var(--c);color:var(--c)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:60px;max-width:820px}
+.stat{border:1px solid #00e5ff33;background:#0a1224aa;padding:18px;border-radius:12px;backdrop-filter:blur(8px)}
+.stat b{font-size:40px;color:var(--c);display:block}.stat small{color:var(--d);font-family:ui-monospace,monospace;font-size:12px;letter-spacing:1px}
+h2{font-size:clamp(32px,5vw,64px);margin-bottom:10px}h2 i{font-style:normal;color:var(--c)}
+.lab{color:var(--g);font-size:13px;letter-spacing:3px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:40px}
+.card{position:relative;padding:28px;border-radius:16px;background:linear-gradient(160deg,#0d1730cc,#070b17cc);border:1px solid #ffffff14;overflow:hidden;transform-style:preserve-3d;transition:transform .15s,border-color .3s;opacity:0;translate:0 60px}
+.card.in{opacity:1;translate:0 0;transition:opacity .8s,translate .8s,transform .15s,border-color .3s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#00e5ff22,transparent 50%);opacity:0;transition:.3s}
+.card:hover:before{opacity:1}.card:hover{border-color:var(--c)}
+.badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--g);color:var(--g);margin-bottom:14px}
+.card h3{font-size:24px;margin-bottom:10px}.card p{color:var(--d);line-height:1.6;font-size:15px}
+.tags{margin-top:16px}.tags span{display:inline-block;font-size:12px;padding:4px 10px;margin:0 6px 6px 0;background:#00e5ff14;color:var(--c);border-radius:6px;font-family:ui-monospace,monospace}
+.bar{height:6px;background:#ffffff14;border-radius:9px;margin-top:18px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--m));transition:width 1.6s}
+.in .bar i{width:var(--w)}
+.flow{display:flex;gap:0;margin-top:40px;flex-wrap:wrap}
+.step{flex:1;min-width:200px;padding:22px;border-top:2px solid #00e5ff44;position:relative}
+.step:before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.step b{font-family:ui-monospace,monospace;color:var(--c)}.step p{color:var(--d);margin-top:8px;line-height:1.5}
+.cta{text-align:center;align-items:center}
+.cta h2{font-size:clamp(40px,7vw,100px)}
+footer{position:relative;z-index:2;text-align:center;padding:30px;color:var(--d);font-size:13px}
+.cur{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#00e5ff18,transparent 60%);transform:translate(-50%,-50%)}
+.prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--c),var(--m));z-index:20;width:0}
+</style></head><body>
+<div class="prog" id="prog"></div><canvas id="net"></canvas><div class="cur" id="cur"></div><div class="vig"></div><div class="scan"></div>
+<nav><b>SE//AI</b><div><a href="#work">Systems</a><a href="#stack">Capabilities</a><a href="#process">Process</a><a href="#contact">Contact</a></div></nav>
+<section id="hero">
+<div class="term mono" id="term"></div>
+<h1><span class="glitch">I BUILD</span><span class="glitch">AI SYSTEMS</span><span class="glitch">THAT RUN.</span></h1>
+<p class="sub">Shady Ehab, AI engineer. I turn a business problem into a complete working system and keep it running: chatbots, CRM, bookings, payments, workflows and voice agents.</p>
+<div class="btns"><a class="p" href="#work">See live systems</a><a class="o" href="#contact">Start a project</a></div>
+<div class="stats">
+<div class="stat"><b data-n="3">0</b><small>SYSTEMS IN PRODUCTION</small></div>
+<div class="stat"><b data-n="6">0</b><small>BUSINESS MODULES IN ONE ERP</small></div>
+<div class="stat"><b data-n="24" data-s="/7">0</b><small>BOTS ANSWERING CLIENTS</small></div>
+<div class="stat"><b data-n="100" data-s="%">0</b><small>END TO END DELIVERY</small></div></div>
+</section>
+<section id="work"><div class="lab mono">// 01 ACTIVE SYSTEMS</div><h2>Systems that <i>work</i> for real users</h2>
+<div class="grid">
+<div class="card"><span class="badge mono">● LIVE · DAILY USE</span><h3>Operations ERP</h3><p>Internal ERP for a maintenance and services company: CRM, work orders, supply chain, warehouse, accounts and HR in one place.</p><div class="tags"><span>Supabase</span><span>CRM</span><span>Work orders</span><span>HR</span></div><div class="bar"><i style="--w:96%"></i></div></div>
+<div class="card"><span class="badge mono">● CLIENT SYSTEM</span><h3>RevoKlinik</h3><p>A full operating system for a clinic-services business: sales, onboarding, billing, support and renewals, with dashboards and AI replies on WhatsApp.</p><div class="tags"><span>AI chatbot</span><span>Bookings</span><span>Payments</span><span>Dashboards</span></div><div class="bar"><i style="--w:90%"></i></div></div>
+<div class="card"><span class="badge mono">● CLIENT SYSTEM</span><h3>PetRetain</h3><p>Booking and client retention for pet care: reminders, follow-ups and rebooking that run on their own.</p><div class="tags"><span>Automation</span><span>Reminders</span><span>Messaging</span></div><div class="bar"><i style="--w:85%"></i></div></div>
+</div></section>
+<section id="stack"><div class="lab mono">// 02 CAPABILITIES</div><h2>One engineer, the <i>whole system</i></h2>
+<div class="grid">
+<div class="card"><h3>AI chatbots</h3><p>WhatsApp, Instagram and Facebook assistants that answer, qualify and book.</p></div>
+<div class="card"><h3>Business systems</h3><p>CRM, invoicing, payments, inventory and HR built around how the company works.</p></div>
+<div class="card"><h3>Workflow automation</h3><p>Integrations and pipelines that remove manual work between your tools.</p></div>
+<div class="card"><h3>Voice agents</h3><p>Phone agents that answer in your brand's own voice.</p></div>
+</div></section>
+<section id="process"><div class="lab mono">// 03 PROCESS</div><h2>From idea to a <i>running system</i></h2>
+<div class="flow"><div class="step"><b>01 DISCOVER</b><p>Understand the business and the real bottleneck.</p></div><div class="step"><b>02 DESIGN</b><p>Map the system and agree the scope.</p></div><div class="step"><b>03 BUILD</b><p>Ship working pieces fast, with your feedback.</p></div><div class="step"><b>04 SUPPORT</b><p>Launch, monitor and improve after go-live.</p></div></div></section>
+<section id="contact" class="cta"><div class="lab mono">// 04 CONTACT</div><h2>Ready to <i>go digital?</i></h2><p class="sub">Tell me what slows your business down. I will show you the system.</p><div class="btns"><a class="p" href="https://wa.me/201289383391">Message on WhatsApp</a><a class="o" href="https://www.linkedin.com/in/shady-ehab-82909728a">LinkedIn</a></div></section>
+<footer class="mono">© 2026 Shady Ehab · Fayoum, Egypt · v3 preview</footer>
+<script>
+const cv=document.getElementById('net'),x=cv.getContext('2d');let W,H,mx=-999,my=-999,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(130,W*H/11000|0);P=[];for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,p:Math.random()*6})}
+rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const c=document.getElementById('cur');c.style.left=mx+'px';c.style.top=my+'px'});
+let pulses=[];setInterval(()=>pulses.push({a:P[Math.random()*P.length|0],t:0}),500);
+function f(t){x.clearRect(0,0,W,H);const sy=scrollY*.0006;
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.6;p.y+=dy/d*1.6}}
+for(let i=0;i<P.length;i++){const a=P[i];
+for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(0,229,255,${(1-d/150)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+const dm=Math.hypot(a.x-mx,a.y-my);if(dm<200){x.strokeStyle=`rgba(138,92,255,${(1-dm/200)*.8})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+const r=1.6+Math.sin(t/500+a.p)*.7;x.fillStyle=(i%7==0)?'#8a5cff':'#00e5ff';x.shadowBlur=10;x.shadowColor=x.fillStyle;x.beginPath();x.arc(a.x,a.y,r,0,7);x.fill();x.shadowBlur=0}
+pulses=pulses.filter(q=>q.t<1);for(const q of pulses){q.t+=.02;let best=null,bd=1e9;for(const b of P){const d=Math.hypot(q.a.x-b.x,q.a.y-b.y);if(d>0&&d<150&&Math.random()<.3){best=b;break}}
+x.fillStyle='#29ffa0';x.shadowBlur=18;x.shadowColor='#29ffa0';x.beginPath();x.arc(q.a.x,q.a.y,2+q.t*14,0,7);x.globalAlpha=1-q.t;x.fill();x.globalAlpha=1;x.shadowBlur=0}
+requestAnimationFrame(f)}requestAnimationFrame(f);
+// terminal typing
+const lines=['> booting ai_engineer.sys ...','> loading systems: ERP, CRM, chatbots, voice','> status: ONLINE. ready to build'];let li=0,ci=0;const te=document.getElementById('term');
+(function ty(){if(li>=lines.length)return;const L=lines[li];te.textContent=lines.slice(0,li).join('  ')+(li?'  ':'')+L.slice(0,ci++);if(ci>L.length){li++;ci=0;setTimeout(ty,350)}else setTimeout(ty,28)})();
+// counters
+document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,s=e.dataset.s||'';let v=0;const k=setInterval(()=>{v+=Math.ceil(n/40);if(v>=n){v=n;clearInterval(k)}e.textContent=v+s},35)});
+// reveal + tilt
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*.12+'s';io.observe(c);
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.style.transform=`perspective(700px) rotateY(${(px-.5)*10}deg) rotateX(${(.5-py)*10}deg)`});
+c.addEventListener('pointerleave',()=>c.style.transform='')});
+addEventListener('scroll',()=>{document.getElementById('prog').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'});
+</script></body></html>
