@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shady Ehab | AI Engineer</title>
+<meta name="description" content="Shady Ehab, AI Engineer. Turns any business from paper-based to fully digital: bookings, payments, chatbots and operating systems.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#121214;--line:#25252a;--tx:#ececec;--mut:#8b8b93;--acc:#d4ff2e;--acc2:#ff5a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk','Cairo',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+[dir=rtl] body,[dir=rtl] .disp,[dir=rtl] h1,[dir=rtl] h2{font-family:'Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:'Anton','Cairo',sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95;font-weight:400}
+[dir=rtl] .disp{font-weight:900;letter-spacing:0;line-height:1.15}
+[dir=rtl] .mono{letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* grain + grid */
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+#spot{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(212,255,46,.09),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,10,11,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:.04em}
+.logo i{color:var(--acc);font-style:normal}
+.nl{display:flex;gap:26px;align-items:center}
+.nl a{color:var(--mut);transition:.2s}.nl a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);padding:6px 14px;border-radius:99px;cursor:pointer;background:none;color:var(--tx);font:inherit}
+.lang:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:820px){.nl a.h{display:none}}
+/* hero */
+.hero{min-height:100vh;padding:120px 0 60px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:7px 14px;border-radius:99px;color:var(--mut);background:var(--panel)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(212,255,46,0)}100%{box-shadow:0 0 0 0 rgba(212,255,46,0)}}
+h1{font-size:clamp(4rem,12.5vw,10.5rem);margin:26px 0 22px}
+[dir=rtl] h1{font-size:clamp(3.4rem,10vw,8rem)}
+h1 .o{color:transparent;-webkit-text-stroke:2px var(--tx);display:block}
+[dir=rtl] h1 .o{color:var(--tx);-webkit-text-stroke:0}
+h1 .a{color:var(--acc);display:block}
+.tag{font-size:clamp(1.1rem,2vw,1.5rem);max-width:620px;color:#d8d8dc}
+.tag b{color:var(--acc);font-weight:500}
+.sub{color:var(--mut);max-width:560px;margin-top:14px}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:700;border-radius:4px;transition:.25s;border:1px solid var(--line);cursor:pointer}
+.btn.p{background:var(--acc);color:#000;border-color:var(--acc);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.p:hover{background:#fff;transform:translateY(-3px)}
+.btn.g:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+.portrait{position:relative;aspect-ratio:4/5;max-width:420px;margin-inline:auto;width:100%}
+.portrait .fr{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,46px 100%,0 calc(100% - 46px));background:#000}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.15) brightness(.9);transition:.6s}
+.portrait:hover img{filter:grayscale(0) contrast(1.05)}
+.portrait .fr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,11,.85));mix-blend-mode:normal}
+.portrait:before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--acc);clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,46px 100%,0 calc(100% - 46px));z-index:-1}
+.chip{position:absolute;background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:4px;color:var(--acc);z-index:2}
+.chip.c1{left:-18px;bottom:60px}.chip.c2{right:-10px;top:30px;color:var(--acc2)}
+[dir=rtl] .chip.c1{left:auto;right:-18px}[dir=rtl] .chip.c2{right:auto;left:-10px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.portrait{max-width:300px;order:-1}.hero{padding-top:100px}}
+/* marquee */
+.mq{border-block:1px solid var(--line);background:var(--acc);color:#000;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:30px -20px;padding:14px 0}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font-family:'Anton',sans-serif;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase}
+.mq span{margin:0 22px}.mq span:nth-child(even){opacity:.45}
+[dir=rtl] .mq div{font-family:'Cairo';font-weight:900}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0;position:relative}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:56px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+.sh h2{font-size:clamp(2.6rem,6.5vw,5.2rem)}
+.sh h2 em{font-style:normal;color:var(--acc)}
+.idx{color:var(--acc)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel)}
+.st{padding:44px 30px;border-inline-end:1px solid var(--line);position:relative;overflow:hidden}
+.st:last-child{border:0}
+.st .n{font-family:'Anton',sans-serif;font-size:clamp(3.5rem,8vw,6.5rem);line-height:1;color:var(--acc)}
+.st p{color:var(--mut);margin-top:10px}
+.st:before{content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;width:0;background:var(--acc);transition:.6s}
+.st:hover:before{width:100%}
+.note{color:var(--mut);margin-top:16px;font-size:.9rem}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.st{border-inline-end:0;border-bottom:1px solid var(--line)}}
+/* services */
+.sv{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:90px 1fr 1.2fr 40px;gap:24px;align-items:center;cursor:pointer;transition:.3s;position:relative}
+.row:hover{background:linear-gradient(90deg,rgba(212,255,46,.07),transparent);padding-inline:18px}
+.row .n{color:var(--mut)}
+.row h3{font-family:'Anton',sans-serif;font-size:clamp(1.7rem,3.6vw,2.8rem);text-transform:uppercase;font-weight:400;letter-spacing:.01em}
+[dir=rtl] .row h3{font-family:'Cairo';font-weight:900}
+.row p{color:var(--mut)}
+.row .ar{font-size:1.6rem;color:var(--acc);transition:.3s}
+[dir=rtl] .row .ar{transform:scaleX(-1)}
+.row:hover .ar{transform:translateX(8px) rotate(-45deg)}
+[dir=rtl] .row:hover .ar{transform:scaleX(-1) translateX(8px) rotate(-45deg)}
+@media(max-width:820px){.row{grid-template-columns:50px 1fr;}.row p{grid-column:2}.row .ar{display:none}}
+/* cases */
+.case{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-bottom:90px;align-items:center}
+.case:nth-child(even){direction:ltr}
+.case.rev .txt{order:2}
+.case h3{font-size:clamp(2rem,4vw,3.2rem);margin:12px 0 16px}
+.case ul{list-style:none;margin:22px 0}
+.case li{padding:10px 0 10px 28px;border-bottom:1px dashed var(--line);position:relative;color:#cfcfd4;font-size:.96rem}
+[dir=rtl] .case li{padding:10px 28px 10px 0}
+.case li:before{content:"+";position:absolute;inset-inline-start:0;color:var(--acc);font-family:'JetBrains Mono';font-weight:700}
+.shots{display:grid;gap:14px}
+.shot{background:var(--panel);border:1px solid var(--line);padding:8px;position:relative;transition:.4s;cursor:zoom-in}
+.shot:hover{border-color:var(--acc);transform:translateY(-6px) rotate(-.4deg)}
+.shot img,.shot video{width:100%;display:block}
+.shot .bar{display:flex;gap:6px;padding:4px 4px 10px}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.shot .bar i:first-child{background:var(--acc2)}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two .shot:first-child{grid-column:1/-1}
+@media(max-width:900px){.case{grid-template-columns:1fr}.case.rev .txt{order:0}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+.step{padding:34px 26px;border-inline-end:1px solid var(--line);background:var(--panel);position:relative;transition:.3s}
+.step:last-child{border:0}
+.step:hover{background:#17171a}
+.step b{font-family:'Anton',sans-serif;font-size:4.2rem;color:transparent;-webkit-text-stroke:1px var(--acc);display:block;line-height:1;margin-bottom:16px;font-weight:400}
+.step p{color:#cfcfd4}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* bg */
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:34px;display:grid;gap:34px}
+.tli{position:relative}
+.tli:before{content:"";position:absolute;inset-inline-start:-43px;top:8px;width:16px;height:16px;background:var(--bg);border:2px solid var(--acc);transform:rotate(45deg)}
+.tli .mono{color:var(--acc)}
+.tli h4{font-size:1.35rem;margin:4px 0}
+.tli p{color:var(--mut)}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:50px}
+.stack span{border:1px solid var(--line);padding:9px 16px;background:var(--panel);transition:.2s}
+.stack span:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+/* contact */
+.ct{text-align:center;padding:130px 0 90px}
+.ct h2{font-size:clamp(3.2rem,11vw,9rem);margin:20px 0 40px}
+.ct h2 span{display:block;color:transparent;-webkit-text-stroke:2px var(--acc)}
+[dir=rtl] .ct h2 span{color:var(--acc);-webkit-text-stroke:0}
+.ct .cta{justify-content:center}
+.links{display:flex;justify-content:center;gap:28px;margin-top:44px;flex-wrap:wrap;color:var(--mut)}
+.links a:hover{color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:24px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.en,.ar-t{display:none}
+html[lang=en] .en{display:revert}html[lang=ar] .ar-t{display:revert}
+html[lang=en] span.en,html[lang=ar] span.ar-t{display:inline}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.pm{border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:110px 1fr 40px 1fr;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:.3s}
+.pr:hover{background:linear-gradient(90deg,rgba(212,255,46,.06),transparent);padding-inline:16px}
+.pl{color:var(--acc2)}.ar2{color:var(--acc);font-size:1.4rem}[dir=rtl] .ar2{transform:scaleX(-1)}
+.pr p{font-size:1.15rem}.pr .sy{color:var(--acc);font-weight:700}
+@media(max-width:760px){.pr{grid-template-columns:1fr;gap:6px}.ar2{display:none}}
+</style>
+</head>
+<body>
+<div id="spot"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">SE<i>/</i>AI</a>
+  <div class="nl mono">
+    <a class="h" href="#work"><span class="en">Work</span><span class="ar-t">الشغل</span></a>
+    <a class="h" href="#cases"><span class="en">Cases</span><span class="ar-t">المشاريع</span></a>
+    <a class="h" href="#about"><span class="en">About</span><span class="ar-t">عني</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar-t">تواصل</span></a>
+    <button class="lang mono" id="lang">العربية</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <span class="status mono"><span class="dot"></span><span class="en">Open for projects · Fayoum, Egypt</span><span class="ar-t">متاح لمشاريع جديدة · الفيوم، مصر</span></span>
+    <h1 class="disp"><span class="o"><span class="en">Shady</span><span class="ar-t">شادي</span></span><span class="a"><span class="en">Ehab</span><span class="ar-t">إيهاب</span></span></h1>
+    <p class="tag"><span class="en"><b>I find the problem inside your company, then build the system that solves it.</b> Whatever the problem is, the answer is an AI-powered system that runs and connects with everything else.</span><span class="ar-t"><b>بدوّر على المشكلة جوه شركتك، وبعدين ببني السيستم اللي يحلها.</b> أيًا كانت المشكلة، الحل سيستم بالذكاء الاصطناعي شغال ومتربط بباقي شغلك.</span></p>
+    <div class="cta">
+      <a class="btn p" href="https://wa.me/201289383391?text=Hi+Shady%2C+I+saw+your+portfolio+and+I%27d+like+to+talk+about+a+project." target="_blank" rel="noopener"><span class="en">Message on WhatsApp</span><span class="ar-t">كلّمني واتساب</span> →</a>
+      <a class="btn g" href="#cases"><span class="en">See the work</span><span class="ar-t">شوف الشغل</span></a>
+    </div>
+  </div>
+  <div class="portrait">
+    <span class="chip mono c1">● AI SYSTEMS</span><span class="chip mono c2">● CRM + AUTOMATION</span>
+    <div class="fr"><img src="../photo.jpg" alt="Shady Ehab"></div>
+  </div>
+</div></header>
+
+<div class="mq" dir="ltr"><div><span>AI Chatbots</span><span>/</span><span>CRM</span><span>/</span><span>Automation</span><span>/</span><span>Payments</span><span>/</span><span>Bookings</span><span>/</span><span>Dashboards</span><span>/</span><span>Voice Agents</span><span>/</span><span>Any Problem</span><span>/</span><span>AI Chatbots</span><span>/</span><span>CRM</span><span>/</span><span>Automation</span><span>/</span><span>Payments</span><span>/</span><span>Bookings</span><span>/</span><span>Dashboards</span><span>/</span><span>Voice Agents</span><span>/</span></div></div>
+
+<section id="method"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">Problem <em>in.</em> System <em>out.</em></span><span class="ar-t">مشكلة <em>تدخل.</em> سيستم <em>يخرج.</em></span></h2><span class="mono idx">01 / <span class="en">The approach</span><span class="ar-t">طريقتي</span></span></div>
+  <p class="tag rv" style="max-width:760px;margin-bottom:44px"><span class="en">I don't start from a tool. I start from what is hurting the company: lost leads, slow replies, manual reports, messy follow-up. Then I choose the right AI and automation to remove it.</span><span class="ar-t">مبدأش من أداة. ببدأ من اللي بيوجع الشركة: عملاء بيضيعوا، ردود بطيئة، تقارير يدوية، متابعة مبعثرة. وبعدين أختار الـ AI والأتمتة المناسبين اللي يشيلوا المشكلة.</span></p>
+  <div class="pm rv">
+    <div class="pr"><span class="mono pl"><span class="en">Problem</span><span class="ar-t">المشكلة</span></span><p><span class="en">Customers message at night and nobody answers</span><span class="ar-t">العملاء بيبعتوا بالليل ومحدش بيرد</span></p><span class="mono ar2">→</span><p class="sy"><span class="en">AI chatbot that replies and books 24/7</span><span class="ar-t">شات بوت AI بيرد ويحجز 24/7</span></p></div>
+    <div class="pr"><span class="mono pl"><span class="en">Problem</span><span class="ar-t">المشكلة</span></span><p><span class="en">Leads get lost between sales and follow-up</span><span class="ar-t">الليدز بتضيع بين المبيعات والمتابعة</span></p><span class="mono ar2">→</span><p class="sy"><span class="en">CRM pipeline with automatic follow-up</span><span class="ar-t">CRM بايبلاين بمتابعة أوتوماتيك</span></p></div>
+    <div class="pr"><span class="mono pl"><span class="en">Problem</span><span class="ar-t">المشكلة</span></span><p><span class="en">Reports built by hand every week</span><span class="ar-t">تقارير بتتعمل بإيد كل أسبوع</span></p><span class="mono ar2">→</span><p class="sy"><span class="en">Automatic reports and live dashboards</span><span class="ar-t">تقارير أوتوماتيك ولوحات متابعة لايف</span></p></div>
+    <div class="pr"><span class="mono pl"><span class="en">Problem</span><span class="ar-t">المشكلة</span></span><p><span class="en">Something else slowing the company down?</span><span class="ar-t">فيه حاجة تانية بتبطّأ الشركة؟</span></p><span class="mono ar2">→</span><p class="sy"><span class="en">Tell me. I'll find the system for it.</span><span class="ar-t">قولّي. هلاقي لها السيستم.</span></p></div>
+  </div>
+</div></section>
+
+<section id="stats"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">Results, <em>measured</em></span><span class="ar-t">شغل <em>بيتقاس</em></span></h2><span class="mono idx">02 / <span class="en">Numbers</span><span class="ar-t">الأرقام</span></span></div>
+  <div class="stats rv">
+    <div class="st"><div class="n" data-c="30">30</div><span class="n" style="font-size:3rem;font-family:Anton;color:var(--acc)">%</span><p><span class="en">Improvement in operational efficiency</span><span class="ar-t">تحسين في الكفاءة التشغيلية</span></p></div>
+    <div class="st"><div class="n" data-c="25">25</div><span class="n" style="font-size:3rem;font-family:Anton;color:var(--acc)">%</span><p><span class="en">Reduction in costs</span><span class="ar-t">تقليل في التكاليف</span></p></div>
+    <div class="st"><div class="n" data-c="100">100</div><span class="n" style="font-size:3rem;font-family:Anton;color:var(--acc)">+</span><p><span class="en">Hours of manual work saved monthly</span><span class="ar-t">ساعة شغل يدوي متوفرة شهريًا</span></p></div>
+  </div>
+  <p class="note"><span class="en">Results from current work, as written in the CV.</span><span class="ar-t">النتايج دي من شغلي الحالي، زي ما هي مكتوبة في الـ CV.</span></p>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">What I <em>build</em> from them</span><span class="ar-t">اللي <em>ببنيه</em> منها</span></h2><span class="mono idx">03 / <span class="en">Services</span><span class="ar-t">الخدمات</span></span></div>
+  <div class="sv rv">
+    <div class="row"><span class="mono n">/01</span><h3><span class="en">AI Chatbots</span><span class="ar-t">شات بوتس ذكية</span></h3><p><span class="en">Replies, answers and books on WhatsApp, Instagram, Facebook and email, 24/7.</span><span class="ar-t">بترد وتحجز على واتساب وإنستجرام وفيسبوك والإيميل، 24/7.</span></p><span class="ar">↗</span></div>
+    <div class="row"><span class="mono n">/02</span><h3><span class="en">CRM + Sales Systems</span><span class="ar-t">CRM وأنظمة مبيعات</span></h3><p><span class="en">Pipelines, follow-up automation, onboarding and client success in one place.</span><span class="ar-t">بايبلاين، أتمتة متابعة، أونبوردنج ونجاح عملاء في مكان واحد.</span></p><span class="ar">↗</span></div>
+    <div class="row"><span class="mono n">/03</span><h3><span class="en">Bookings + Payments</span><span class="ar-t">حجوزات ومدفوعات</span></h3><p><span class="en">Calendars, invoices, subscriptions and payments connected end to end.</span><span class="ar-t">كاليندرات، فواتير، اشتراكات ومدفوعات متربطة من الأول للآخر.</span></p><span class="ar">↗</span></div>
+    <div class="row"><span class="mono n">/04</span><h3><span class="en">Workflow Automation</span><span class="ar-t">أتمتة الشغل</span></h3><p><span class="en">n8n workflows and automatic reports that remove the manual work.</span><span class="ar-t">وورك فلوز n8n وتقارير أوتوماتيك بتشيل الشغل اليدوي.</span></p><span class="ar">↗</span></div>
+    <div class="row"><span class="mono n">/05</span><h3><span class="en">Dashboards</span><span class="ar-t">لوحات متابعة</span></h3><p><span class="en">Live reports for every department, with insights that point to the problem.</span><span class="ar-t">تقارير لكل قسم مع إنسايتس بتشاور على المشكلة.</span></p><span class="ar">↗</span></div>
+    <div class="row"><span class="mono n">/06</span><h3><span class="en">Voice Agents</span><span class="ar-t">فويس إيجنتس</span></h3><p><span class="en">Call-answering agents in your brand's own voice.</span><span class="ar-t">وكلاء بيردوا على المكالمات بصوت البراند.</span></p><span class="ar">↗</span></div>
+  </div>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">Case <em>files</em></span><span class="ar-t">ملفات <em>المشاريع</em></span></h2><span class="mono idx">04 / <span class="en">Selected work</span><span class="ar-t">شغل مختار</span></span></div>
+
+  <article class="case rv">
+    <div class="txt">
+      <span class="mono idx">CASE 01</span>
+      <h3 class="disp">RevoKlinik Business</h3>
+      <p><span class="en">A full operations hub designed and built from scratch: from a brand-new lead all the way to invoices and support, everything in one place.</span><span class="ar-t">مركز تشغيل كامل صممته ونفذته من الصفر: من أول ليد جديد لحد الفواتير والدعم، كل حاجة في مكان واحد.</span></p>
+      <ul>
+        <li><span class="en">Full sales pipeline with follow-up automation</span><span class="ar-t">بايبلاين مبيعات كامل مع أتمتة المتابعة</span></li>
+        <li><span class="en">Structured onboarding for new clients</span><span class="ar-t">أونبوردنج منظم للعملاء الجدد</span></li>
+        <li><span class="en">Follow-up and client-success system</span><span class="ar-t">نظام متابعة ونجاح للعملاء الحاليين</span></li>
+        <li><span class="en">Invoices, subscriptions and payments</span><span class="ar-t">فواتير واشتراكات ومدفوعات</span></li>
+        <li><span class="en">Support routing and dashboards for every department</span><span class="ar-t">توجيه الدعم ولوحات متابعة لكل الأقسام</span></li>
+      </ul>
+      <p class="mono" style="color:var(--mut)"><span class="en">Demo environment, dummy data only.</span><span class="ar-t">بيئة تجريبية ببيانات وهمية فقط.</span></p>
+    </div>
+    <div class="shots two">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="../work-1.jpg" alt="RevoKlinik CRM and funnel screens" loading="lazy"></div>
+      <div class="shot"><img src="../work-5.jpg" alt="RevoKlinik automation screens" loading="lazy"></div>
+      <div class="shot"><img src="e2.jpg" alt="RevoKlinik AI system overview" loading="lazy"></div>
+    </div>
+  </article>
+
+  <article class="case rev rv">
+    <div class="txt">
+      <span class="mono idx">CASE 02</span>
+      <h3 class="disp">PetRetain</h3>
+      <p><span class="en">A complete AI system for pet shops and clinics that replies and books on its own, and brings clients back.</span><span class="ar-t">سيستم AI شامل لمحلات وعيادات الحيوانات الأليفة، بيرد ويحجز لوحده وبيخلي العملاء يرجعوا تاني.</span></p>
+      <ul>
+        <li><span class="en">Automatic replies and booking on WhatsApp and email</span><span class="ar-t">رد وحجز أوتوماتيك على واتساب والإيميل</span></li>
+        <li><span class="en">Marketing on autopilot: segments and ready campaigns</span><span class="ar-t">تسويق على أوتوبايلوت: تقسيم عملاء وحملات جاهزة</span></li>
+        <li><span class="en">Automatic review requests</span><span class="ar-t">طلب تقييمات تلقائي</span></li>
+        <li><span class="en">Inquiry-stage analytics and AI insights, like "inquiries stall after the price is sent"</span><span class="ar-t">تحليلات لمراحل الاستفسار وإنسايتس زي "الاستفسارات بتقف بعد إرسال السعر"</span></li>
+      </ul>
+    </div>
+    <div class="shots"><div class="shot" style="cursor:default"><div class="bar"><i></i><i></i><i></i></div><video controls preload="none" poster="../poster.jpg" playsinline><source src="../demo.mp4" type="video/mp4"></video></div>
+    <p class="mono" style="color:var(--mut)"><span class="en">4 minute demo: auto replies and booking, marketing, analytics.</span><span class="ar-t">ديمو 4 دقايق: ردود وحجز أوتوماتيك، تسويق، وتحليلات.</span></p></div>
+  </article>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">How I <em>work</em></span><span class="ar-t">طريقة <em>الشغل</em></span></h2><span class="mono idx">05 / <span class="en">Process</span><span class="ar-t">المراحل</span></span></div>
+  <div class="steps rv">
+    <div class="step"><b>01</b><p><span class="en">Find the problem. How the business runs today and what wastes time and money.</span><span class="ar-t">ألاقي المشكلة. الشغل ماشي إزاي دلوقتي وإيه اللي بيضيع وقت وفلوس.</span></p></div>
+    <div class="step"><b>02</b><p><span class="en">Design. A clear plan with tools that fit your budget and workload.</span><span class="ar-t">أصمم. خطة واضحة بأدوات تناسب ميزانيتك وحجم شغلك.</span></p></div>
+    <div class="step"><b>03</b><p><span class="en">Build. Systems, bots and automation, built and tested with you step by step.</span><span class="ar-t">أبني. السيستم والبوتس والأتمتة بتتبني وتتجرب معاك خطوة بخطوة.</span></p></div>
+    <div class="step"><b>04</b><p><span class="en">Deliver. Launch, team training and follow-up after delivery.</span><span class="ar-t">أسلّم. إطلاق، تدريب للفريق ومتابعة بعد التسليم.</span></p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sh rv"><h2 class="disp"><span class="en">The <em>background</em></span><span class="ar-t">الـ<em>خلفية</em></span></h2><span class="mono idx">06 / <span class="en">Experience</span><span class="ar-t">الخبرة</span></span></div>
+  <div class="tl rv">
+    <div class="tli"><span class="mono">2025 → NOW</span><h4>AI Business Automation Specialist · ALTECH-eg</h4><p><span class="en">Builds n8n workflows, integrated business systems and automatic reports for real company work every day.</span><span class="ar-t">بيبني وورك فلوز n8n وأنظمة أعمال متكاملة وتقارير أوتوماتيك لشغل شركة حقيقي كل يوم.</span></p></div>
+    <div class="tli"><span class="mono">OCT 2025 → NOW</span><h4>Sprints Ambassador</h4><p><span class="en">Supports the student tech community and takes part in learning programs.</span><span class="ar-t">بيدعم مجتمع الطلبة التقني ويشارك في برامج التعلم.</span></p></div>
+    <div class="tli"><span class="mono">JUN → DEC 2025</span><h4>Data Analysis Trainee · Digital Egypt Pioneers Initiative (DEPI)</h4><p><span class="en">Hands-on training in Excel, SQL, Python and data analysis.</span><span class="ar-t">تدريب عملي على Excel وSQL وPython وتحليل البيانات.</span></p></div>
+    <div class="tli"><span class="mono">CLASS OF 2028</span><h4>Computer and Communications Engineering · Fayoum University</h4><p><span class="en">8 recognized certificates.</span><span class="ar-t">8 شهادات معتمدة.</span></p></div>
+  </div>
+  <div class="stack mono rv"><span>n8n</span><span>AI Agents</span><span>GoHighLevel</span><span>Python</span><span>SQL</span><span>Excel</span><span>WhatsApp API</span><span>Voice AI</span><span>Stripe</span></div>
+</div></section>
+
+<section class="ct" id="contact"><div class="wrap rv">
+  <span class="mono idx"><span class="en">07 / Contact</span><span class="ar-t">07 / تواصل</span></span>
+  <h2 class="disp"><span class="en">Got a problem?<span>Let's build the fix.</span></span><span class="ar-t">عندك مشكلة؟<span>نبني لها الحل.</span></span></h2>
+  <div class="cta">
+    <a class="btn p" href="https://wa.me/201289383391?text=Hi+Shady%2C+I+saw+your+portfolio+and+I%27d+like+to+talk+about+a+project." target="_blank" rel="noopener"><span class="en">WhatsApp +20 128 938 3391</span><span class="ar-t">واتساب ‎+20 128 938 3391</span> →</a>
+    <a class="btn g" href="mailto:shadyehabtolpa139@gmail.com">Email</a>
+  </div>
+  <div class="links mono"><a href="https://www.linkedin.com/in/shady-ehab-82909728a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/share/1EHUfzyxKT/" target="_blank" rel="noopener">Facebook</a></div>
+</div></section>
+<footer><div class="wrap mono"><span>Shady Ehab · 2026</span><span><span class="en">Fayoum, Egypt · working with businesses online</span><span class="ar-t">الفيوم، مصر · بشتغل مع أي بيزنس أونلاين</span></span></div></footer>
+<div id="lb"><img alt=""></div>
+
+<script>
+const h=document.documentElement,btn=document.getElementById('lang');
+function setL(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';btn.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('l',l)}catch(e){}}
+setL((()=>{try{return localStorage.getItem('l')}catch(e){}})()||(new URLSearchParams(location.search).get('lang'))||'en');
+btn.onclick=()=>setL(h.lang==='en'?'ar':'en');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=+e.target.dataset.c;let i=0;e.target.textContent=0;const s=()=>{i+=Math.ceil(t/40);if(i>=t){e.target.textContent=t;return}e.target.textContent=i;requestAnimationFrame(s)};s();co.unobserve(e.target)}),{threshold:.5});
+document.querySelectorAll('[data-c]').forEach(e=>co.observe(e));
+document.querySelectorAll('.st').forEach(s=>{const n=s.querySelector('.n'),u=s.querySelectorAll('.n')[1];n.style.display='inline-block';u.style.verticalAlign='top'});
+addEventListener('pointermove',e=>{const s=document.getElementById('spot');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px'});
+const lb=document.getElementById('lb');document.querySelectorAll('.shot img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>
